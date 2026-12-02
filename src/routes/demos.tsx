@@ -1,0 +1,16 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowLeft, ArrowRight, Check, House, Building2, Landmark, ShieldCheck } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { HydroMark, ThemeButton } from '@/components/hydro/brand';
+import { pageHead } from '@/lib/hydro/meta';
+import home from '@/assets/home.asset.json';
+import enterprise from '@/assets/enterprise.asset.json';
+import municipal from '@/assets/municipal.asset.json';
+import type { DemoId } from '@/lib/hydro/data';
+const demos: { id:DemoId; name:string; type:string; description:string; image:string; icon:typeof House; features:string[] }[] = [
+ { id:'home',name:'HydroSync Home',type:'HOUSEHOLD',description:'A connected view of your home’s water, from the kitchen tap to the garden.',image:home.url,icon:House,features:['4 individual monitoring zones','Water, tanks & leakage detection','Rainwater, greywater & smart irrigation','Solar energy & connected devices'] },
+ { id:'enterprise',name:'HydroSync Enterprise',type:'COMMERCIAL & INSTITUTIONAL',description:'Bring every property into one clear, coordinated water-management system.',image:enterprise.url,icon:Building2,features:['5 properties, one combined overview','Offices, hospital, school & apartments','Property-wise consumption & alerts','Energy, maintenance & analytics'] },
+ { id:'municipal',name:'HydroSync Municipal',type:'CITY & GOVERNMENT',description:'Understand water resources across households, institutions and city infrastructure.',image:municipal.url,icon:Landmark,features:['12 connected infrastructure records','Household-to-city monitoring','Reservoirs, treatment & distribution','Municipal zones & groundwater trends'] },
+];
+export const Route = createFileRoute('/demos')({head:()=>pageHead('Explore demo accounts','Explore HydroSync Home, Enterprise and Municipal water-management systems with clearly labelled simulated readings.'),component:Demos});
+function Demos() { return <main className="demo-selection"><header className="public-header"><HydroMark/><div className="public-header-actions"><ThemeButton/><Button asChild variant="ghost"><Link to="/login"><ArrowLeft/><span className="back-text">Back to login</span></Link></Button></div></header><div className="demo-selection-main"><section className="selection-heading"><div className="eyebrow">EXPLORE THE HYDROSYNC NETWORK</div><h1>One platform. Every scale.</h1><p>Choose a water-management environment.<br/>Each demo includes 31 days of simulated readings and a complete device inventory.</p></section><section className="demo-grid">{demos.map(d=><article key={d.id} className="demo-card"><img className="demo-card-image" src={d.image} alt={`${d.name} water-management environment`}/><div className="demo-card-body"><div className="eyebrow mb-3">{d.type}</div><div className="demo-card-title"><h2>{d.name}</h2><d.icon className="text-primary" size={21}/></div><p className="demo-card-description">{d.description}</p><ul className="demo-features">{d.features.map(f=><li key={f}><Check/>{f}</li>)}</ul><Button asChild className="explore"><Link to="/demo/$demo" params={{demo:d.id}}>Explore Demo<ArrowRight/></Link></Button></div></article>)}</section><div className="selection-footer"><ShieldCheck size={14}/>Demo mode · Simulated data · No hardware credentials required</div></div></main>; }

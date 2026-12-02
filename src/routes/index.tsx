@@ -1,23 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useEffect } from 'react';
+import { HydroMark } from '@/components/hydro/brand';
+import { pageHead } from '@/lib/hydro/meta';
+import reservoir from '@/assets/reservoir.asset.json';
+export const Route = createFileRoute('/')({ head:()=>pageHead('Smart Water Guardian','HydroSync brings water monitoring, conservation and connected infrastructure into one integrated water-management system.',reservoir.url), component:Splash });
+function Splash() { const navigate=useNavigate(); useEffect(()=>{const timer=setTimeout(()=>{void navigate({to:'/login'});},8000);return()=>clearTimeout(timer);},[navigate]); return <main className="splash"><img className="photo-backdrop" src={reservoir.url} alt="Freshwater reservoir surrounded by green hills"/><header className="splash-top"><HydroMark/></header><svg viewBox="0 0 560 300" className="network-animation" aria-hidden="true"><path d="M30 150H130L205 60H360L440 150H530M130 150L205 250H360L440 150M205 60L280 150L360 250M205 250L280 150L360 60" strokeWidth="1"/>{[[30,150],[130,150],[205,60],[360,60],[440,150],[530,150],[205,250],[360,250],[280,150]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="4"/>)}</svg><section className="splash-center"><HydroMark compact/><h1 className="splash-title">HYDROSYNC</h1><p className="splash-subtitle">Smart Water Guardian<br/>Integrated Water Management System</p><p className="splash-tagline">Manage. Monitor. Conserve.</p></section><div className="splash-loader"><div className="splash-track"><span/></div>CONNECTING EVERY DROP</div></main>; }
