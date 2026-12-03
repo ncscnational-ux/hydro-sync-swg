@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemosRouteImport } from './routes/demos'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as WorkspaceRouteImport } from './routes/workspace'
+import { Route as DemoDemoRouteImport } from './routes/demo/$demo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +36,32 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkspaceRoute = WorkspaceRouteImport.update({
+  id: '/workspace',
+  path: '/workspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoDemoRoute = DemoDemoRouteImport.update({
+  id: '/demo/$demo',
+  path: '/demo/$demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/demos': typeof DemosRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/workspace': typeof WorkspaceRoute
+  '/demo/$demo': typeof DemoDemoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/demos': typeof DemosRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/workspace': typeof WorkspaceRoute
+  '/demo/$demo': typeof DemoDemoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +69,24 @@ export interface FileRoutesById {
   '/demos': typeof DemosRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/workspace': typeof WorkspaceRoute
+  '/demo/$demo': typeof DemoDemoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/demos' | '/login' | '/reset-password'
+  fullPaths:
+    '/' | '/demos' | '/login' | '/reset-password' | '/workspace' | '/demo/$demo'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/demos' | '/login' | '/reset-password'
-  id: '__root__' | '/' | '/demos' | '/login' | '/reset-password'
+  to:
+    '/' | '/demos' | '/login' | '/reset-password' | '/workspace' | '/demo/$demo'
+  id:
+    | '__root__'
+    | '/'
+    | '/demos'
+    | '/login'
+    | '/reset-password'
+    | '/workspace'
+    | '/demo/$demo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +94,8 @@ export interface RootRouteChildren {
   DemosRoute: typeof DemosRoute
   LoginRoute: typeof LoginRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  WorkspaceRoute: typeof WorkspaceRoute
+  DemoDemoRoute: typeof DemoDemoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +128,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/workspace': {
+      id: '/workspace'
+      path: '/workspace'
+      fullPath: '/workspace'
+      preLoaderRoute: typeof WorkspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/$demo': {
+      id: '/demo/$demo'
+      path: '/demo/$demo'
+      fullPath: '/demo/$demo'
+      preLoaderRoute: typeof DemoDemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +150,8 @@ const rootRouteChildren: RootRouteChildren = {
   DemosRoute: DemosRoute,
   LoginRoute: LoginRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  WorkspaceRoute: WorkspaceRoute,
+  DemoDemoRoute: DemoDemoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

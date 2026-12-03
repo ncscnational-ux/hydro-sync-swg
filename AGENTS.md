@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## HydroSync rules
+- Demo and personal data share tables; `properties.demo_id` XOR `owner_id` scopes every row, and RLS allows writes only on owned, non-demo properties. Why: keeps demos read-only and real data isolated.
+- Demo interactions (valves, pumps, alert resolve, maintenance) are session-only state in `dashboard-context.tsx`, never DB writes. Why: public demos must stay unchanged for every visitor.
+- All totals, counts and charts derive from `readings`/`devices` via `src/lib/hydro/data.ts` helpers filtered by the date range. Why: no hardcoded statistics.
+- Demo data ends at a fixed `DEMO_END` date; personal workspaces use today. Why: seeded 31-day history stays populated.
