@@ -34,3 +34,4 @@ use the editor.
 - Demo interactions (valves, pumps, alert resolve, maintenance) are session-only state in `dashboard-context.tsx`, never DB writes. Why: public demos must stay unchanged for every visitor.
 - All totals, counts and charts derive from `readings`/`devices` via `src/lib/hydro/data.ts` helpers filtered by the date range. Why: no hardcoded statistics.
 - Demo data ends at a fixed `DEMO_END` date; personal workspaces use today. Why: seeded 31-day history stays populated.
+- Theming: palette sets `data-palette` on <html> with `--p1..--p4`; all semantic tokens derive from those in styles.css (`:root[data-palette]` / `:root.dark[data-palette]`). Mode and palette live in `HydroProvider`, saved to localStorage and `profiles.preferences` ({mode, palette}). Why: one token layer keeps every screen consistent across 4 palettes x 2 modes.
