@@ -91,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-title", content: "HydroSync" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-      { name: "theme-color", content: "#071D2B" },
+      { name: "theme-color", content: "#F1FBF9" },
       { property: "og:title", content: "HYDROSYNC — Smart Water Guardian" },
       { property: "og:description", content: "Manage. Monitor. Conserve. Connected water-resource monitoring." },
       { property: "og:type", content: "website" },
