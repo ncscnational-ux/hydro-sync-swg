@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## HydroSync rules
+- Installation uses manifest-only home-screen support and root head metadata, with raster icons derived from the existing HydroMark paths; do not add an app-shell service worker without an offline request. Why: preserves the app flow and prevents stale preview caching.
 - Demo and personal data share tables; `properties.demo_id` XOR `owner_id` scopes every row, and RLS allows writes only on owned, non-demo properties. Why: keeps demos read-only and real data isolated.
 - Demo interactions (valves, pumps, alert resolve, maintenance) are session-only state in `dashboard-context.tsx`, never DB writes. Why: public demos must stay unchanged for every visitor.
 - All totals, counts and charts derive from `readings`/`devices` via `src/lib/hydro/data.ts` helpers filtered by the date range. Why: no hardcoded statistics.
