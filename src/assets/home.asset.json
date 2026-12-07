@@ -1,11 +1,13 @@
+
 {
   "version": 1,
   "asset_id": "c3683dba-ba6e-4314-84b0-e4e680845dc6",
   "project_id": "fbb266a0-1a2a-4b0f-ba06-d2aaded2e67a",
-  "url": "/images/hydrosync-home.jpg"
+  "url": "/images/hydrosync-home.jpg",
   "r2_key": "a/v1/fbb266a0-1a2a-4b0f-ba06-d2aaded2e67a/c3683dba-ba6e-4314-84b0-e4e680845dc6/hydrosync-home.jpg",
   "original_filename": "hydrosync-home.jpg",
   "size": 940115,
   "content_type": "image/jpeg",
   "created_at": "2026-12-02T15:37:28Z"
 }
+
